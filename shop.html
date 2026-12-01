@@ -217,8 +217,6 @@
     </footer>
 
     <script>
-        <script type="text/javascript">
-  !function(){var i="Ni1a83",d=document,g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.type="text/javascript",g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}();
         window.addEventListener('scroll', () => {
             document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 20);
         });
@@ -283,6 +281,25 @@
                 link.href = 'profile.html';
             }
         });
-    </script>
+    <!-- Goftino Auto-Loader by GapGPT -->
+<script type="text/javascript">
+(function() {
+    try {
+        var widgetId = "Ni1a83";
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.async = true;
+        // استفاده از آدرس مستقیم برای دور زدن مشکلات احتمالی لودر
+        script.src = "https://www.goftino.com/widget/" + widgetId;
+        
+        // اضافه کردن به head برای اولویت بالا در لود شدن
+        document.head.appendChild(script);
+        
+        console.log("Goftino injection initiated...");
+    } catch (e) {
+        console.error("Goftino failed to inject:", e);
+    }
+})();
+</script>
 </body>
 </html>
