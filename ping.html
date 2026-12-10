@@ -1,162 +1,130 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 Not Found</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Tahoma', sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .error-container {
-            text-align: center;
-            max-width: 600px;
-            padding: 20px;
-        }
-
-        /* استایل مخصوص متن‌های انگلیسی */
-        .en-text {
-            direction: ltr;
-            text-align: center;
-        }
-
-        .error-code {
-            font-size: 120px;
-            font-weight: bold;
-            color: #3498db; /* رنگ آبی برای تمایز با بقیه خطاها */
-            margin: 0;
-            line-height: 1;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .error-title {
-            font-size: 32px;
-            color: #2c3e50;
-            margin: 10px 0 20px 0;
-        }
-
-        .error-description {
-            font-size: 16px;
-            color: #7f8c8d;
-            line-height: 1.6;
-            margin-bottom: 40px;
-        }
-
-        /* بخش اطلاعات پایین صفحه */
-        .footer-info {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px 0;
-            font-size: 13px;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            direction: ltr;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-        }
-
-        .info-label {
-            font-weight: bold;
-            color: #bdc3c7;
-            margin-left: 5px;
-        }
-
-        .info-value {
-            color: #ffffff;
-        }
-
-        /* انیمیشن شناور بودن برای 404 */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تست پینگ | NGLand</title>
+<style>
+:root{--bg:#070b16;--panel:rgba(19,27,46,.74);--green:#10b981;--purple:#a78bfa;--pink:#f472b6;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+#bg-canvas{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora span{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(120px);opacity:.26;animation:float 14s ease-in-out infinite alternate}
+.aurora span:nth-child(1){background:#10b981;top:-15vw;right:-10vw}
+.aurora span:nth-child(2){background:#7c3aed;top:22vh;left:-15vw;animation-delay:-4s}
+.aurora span:nth-child(3){background:#ec4899;bottom:-20vw;right:20vw;opacity:.16;animation-delay:-8s}
+@keyframes float{to{transform:translate(40px,60px) scale(1.15)}}
+.grid-overlay{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,black,transparent 80%);pointer-events:none}
+header{position:sticky;top:12px;z-index:50;width:min(1120px,92%);margin:12px auto 0;background:rgba(11,15,25,.8);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:#fff;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0ea5e9 60%,#a78bfa);display:grid;place-items:center}
+.logo-mark svg{width:22px;height:22px;fill:#fff}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid transparent}
+nav a:hover,nav a.active{color:#fff;border-color:var(--border);background:rgba(255,255,255,.05)}
+main{position:relative;z-index:1;width:min(1120px,92%);margin:0 auto;padding:24px 0 30px;flex:1}
+.hero{background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:26px;padding:clamp(22px,4vw,40px);text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 50% 0%,rgba(16,185,129,.18),transparent 70%);pointer-events:none}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,4vw,32px)}
+.hero p{color:var(--muted);font-size:13px;line-height:2;max-width:620px;margin:0 auto}
+.test-box{margin:20px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.test-box input{background:#0b1222;border:1px solid #2b3348;border-radius:12px;color:#34d399;padding:13px 14px;font:700 14px Tahoma;direction:ltr;text-align:left;min-width:min(320px,100%)}
+.test-box input:focus{outline:none;border-color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:700 14px Tahoma;text-decoration:none;cursor:pointer;border:0;transition:.2s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-green{background:linear-gradient(120deg,#10b981,#059669);color:#fff;box-shadow:0 8px 24px rgba(16,185,129,.35)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--border)}
+.progress{height:8px;background:rgba(255,255,255,.08);border-radius:100px;margin-top:18px;overflow:hidden;display:none}
+.progress i{display:block;height:100%;width:30%;border-radius:100px;background:linear-gradient(90deg,#10b981,#a78bfa);animation:load 1s infinite alternate}
+@keyframes load{to{margin-right:70%;width:30%}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+.stat small{color:var(--muted);font-size:12px;display:block;margin-bottom:6px}
+.stat b{font-size:18px}
+.stat b.ok{color:#34d399}.stat b.bad{color:#fb7185}.stat b.warn{color:#fbbf24}
+.detail{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:14px;text-align:right;font-size:13px;line-height:2}
+.detail code{direction:ltr;display:inline-block;background:#0b1222;padding:2px 8px;border-radius:8px;color:#a5b4fc}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.g-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;font-size:12px;color:var(--muted);line-height:2;text-align:right}
+.g-card b{color:#fff;display:block;margin-bottom:6px;font-size:13px}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;padding:20px;line-height:2;border-top:1px solid var(--border);background:rgba(0,0,0,.35)}
+footer a{color:#34d399;text-decoration:none}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}nav{display:none}}
+</style>
 </head>
 <body>
-
-    <div class="error-container">
-        <h1 class="error-code">404</h1>
-        
-        <div class="en-text">
-            <h2 class="error-title">Page Not Found</h2>
-            <p class="error-description">
-                The requested URL was not found on this server.<br>
-                The server cannot find the page you are looking for. This may be due to a broken link or a mistyped URL.
-            </p>
-        </div>
-    </div>
-
-    <div class="footer-info">
-        <div class="info-item">
-            <span class="info-label">IP:</span>
-            <span id="user-ip" class="info-value">Loading...</span>
-        </div>
-        <div class="info-item">
-            <span class="info-label">Error:</span>
-            <span class="info-value">HTTP_NOT_FOUND</span>
-        </div>
-        <div class="info-item">
-            <span class="info-label">Date:</span>
-            <span id="current-date" class="info-value">--/--/--</span>
-        </div>
-        <div class="info-item">
-            <span class="info-label">Time:</span>
-            <span id="current-time" class="info-value">--:--:--</span>
-        </div>
-    </div>
-
-    <script>
-        async function fetchIP() {
-            const ipDisplay = document.getElementById('user-ip');
-            try {
-                const response = await fetch('https://api.ipify.org?format=json');
-                if (!response.ok) throw new Error();
-                const data = await response.json();
-                ipDisplay.textContent = data.ip;
-            } catch (err) {
-                try {
-                    const altResponse = await fetch('https://ipapi.co/json/');
-                    if (!altResponse.ok) throw new Error();
-                    const altData = await altResponse.json();
-                    ipDisplay.textContent = altData.ip;
-                } catch (err2) {
-                    ipDisplay.textContent = "Unavailable";
-                }
-            }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            const dateString = now.toLocaleDateString('en-GB');
-            const timeString = now.toLocaleTimeString('en-GB');
-            document.getElementById('current-date').textContent = dateString;
-            document.getElementById('current-time').textContent = timeString;
-        }
-
-        fetchIP();
-        updateClock();
-        setInterval(updateClock, 1000);
-    </script>
-
+<canvas id="bg-canvas"></canvas>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grid-overlay"></div>
+<header>
+<a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>NGLand</a>
+<nav><a href="hub.html">هاب</a><a href="index.html">سرور</a><a href="music.html">موج</a><a href="ping.html" class="active">تست پینگ</a><a href="shop.html">فروشگاه</a></nav>
+<a href="account.html" class="btn btn-green" id="account-btn">حساب کاربری</a>
+</header>
+<main>
+<div class="hero">
+<h1>تست پینگ و وضعیت سرور</h1>
+<p>وضعیت لحظه‌ای سرور، سرعت پاسخ‌گویی و تعداد پلیرها را بررسی کن. اگر پینگ بالا بود، راهنمای پایین را بخوان.</p>
+<div class="test-box">
+<input id="ip-input" value="lan.9craft.ir:31747" spellcheck="false">
+<button class="btn btn-green" onclick="runTest()"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>شروع تست</button>
+<button class="btn btn-ghost" onclick="copyIP()">کپی آی‌پی</button>
+</div>
+<div class="progress" id="progress"><i></i></div>
+<div class="stats">
+<div class="stat"><small>وضعیت</small><b id="r-status">---</b></div>
+<div class="stat"><small>پینگ پاسخ</small><b id="r-ping">---</b></div>
+<div class="stat"><small>پلیرها</small><b id="r-players">---</b></div>
+<div class="stat"><small>نسخه</small><b id="r-version">---</b></div>
+</div>
+<div class="detail" id="detail">هنوز تستی انجام نشده است. دکمه شروع تست را بزن تا اطلاعات سرور از API رسمی دریافت شود.</div>
+</div>
+<div class="guide">
+<div class="g-card"><b>پینگ خوب یعنی چه؟</b>زیر ۸۰ میلی‌ثانیه عالی، ۸۰ تا ۱۵۰ قابل قبول، بالای ۲۵۰ یعنی اختلال یا نیاز به DNS بهتر و اینترنت پایدارتر.</div>
+<div class="g-card"><b>اگر آفلاین نشان داد</b>اول فیلترشکن را خاموش کن، بعد آی‌پی را دستی در بازی وارد کن، بعد از ۳۰ ثانیه دوباره تست بگیر.</div>
+<div class="g-card"><b>نسخه درست</b>سرور روی 1.21.4 است. اگر با نسخه دیگر وارد شوی، خطای outdated می‌گیری. از لانچر هاب استفاده کن.</div>
+</div>
+</main>
+<footer>حقوق سایت برای NGLand محفوظ است • <a href="hub.html">بازگشت به هاب</a></footer>
+<script>
+const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');let W,H,pts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+for(let i=0;i<70;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,s:Math.random()*.6+.15,o:Math.random()*.7+.2});
+(function anim(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=H;p.x=Math.random()*W}ctx.globalAlpha=p.o;ctx.fillStyle=p.x%2?'#34d399':'#a78bfa';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(anim)})();
+function copyIP(){navigator.clipboard.writeText(document.getElementById('ip-input').value.trim()).then(()=>alert('آی‌پی کپی شد'))}
+function setAccount(){const u=localStorage.getItem('current_session');if(u){const b=document.getElementById('account-btn');b.textContent=u;b.href='profile.html'}}
+setAccount();
+async function runTest(){
+const host=document.getElementById('ip-input').value.trim()||'lan.9craft.ir:31747';
+const pr=document.getElementById('progress');pr.style.display='block';
+const rs=document.getElementById('r-status'),rp=document.getElementById('r-ping'),rpl=document.getElementById('r-players'),rv=document.getElementById('r-version'),dt=document.getElementById('detail');
+rs.textContent='...';rs.className='';rp.textContent='...';rpl.textContent='...';rv.textContent='...';
+try{
+const t0=performance.now();
+const res=await fetch('https://api.mcsrvstat.us/3/'+encodeURIComponent(host));
+const t1=performance.now();
+const ping=Math.round(t1-t0);
+const d=await res.json();
+pr.style.display='none';
+if(d.online){
+rs.textContent='آنلاین';rs.className='ok';
+rp.textContent=ping+' ms';rp.className=ping<120?'ok':ping<250?'warn':'bad';
+const on=d.players&&typeof d.players.online!=='undefined'?d.players.online:0;
+const mx=d.players&&typeof d.players.max!=='undefined'?d.players.max:'?';
+rpl.textContent=on+' / '+mx;rv.textContent=d.version||'1.21.4';
+let motd='---';
+if(d.motd&&d.motd.clean)motd=d.motd.clean.join(' ');
+dt.innerHTML='اتصال موفق بود. سرور روشن است و در '+ping+' میلی‌ثانیه پاسخ داد.<br>متن سرور: <code>'+motd+'</code><br>نرم‌افزار: <code>'+(d.software||'نامشخص')+'</code> • آی‌پی تست‌شده: <code>'+host+'</code>';
+}else{
+rs.textContent='آفلاین';rs.className='bad';rp.textContent='---';rpl.textContent='0';rv.textContent='---';
+dt.innerHTML='سرور در حال حاضر پاسخ نمی‌دهد. ممکن است در حال ری‌استارت باشد. ۲ دقیقه صبر کن و دوباره تست بگیر. آی‌پی تست‌شده: <code>'+host+'</code>';
+}
+}catch(e){pr.style.display='none';document.getElementById('r-status').textContent='خطا';document.getElementById('detail').innerHTML='دریافت اطلاعات ناموفق بود. اتصال اینترنت خود را بررسی کن و دوباره تلاش کن.'}
+}
+addEventListener('load',runTest);
+</script>
 </body>
 </html>
