@@ -5,249 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فروشگاه | NGLand</title>
 <style>
-:root{--bg:#070b16;--panel:rgba(19,27,46,.74);--green:#10b981;--purple:#a78bfa;--pink:#f472b6;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.09)}
+:root{--bg:#070b16;--panel:rgba(19,27,46,.76);--green:#10b981;--purple:#a78bfa;--pink:#f472b6;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.09);--yellow:#fbbf24;--red:#fb7185;--blue:#7dd3fc}
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 #bg-canvas{position:fixed;inset:0;z-index:0}
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.aurora span{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(120px);opacity:.26;animation:float 14s ease-in-out infinite alternate}
+.aurora span{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(120px);opacity:.26;animation:fl 14s ease-in-out infinite alternate}
 .aurora span:nth-child(1){background:#10b981;top:-15vw;right:-10vw}
 .aurora span:nth-child(2){background:#7c3aed;top:22vh;left:-15vw;animation-delay:-4s}
 .aurora span:nth-child(3){background:#ec4899;bottom:-20vw;right:20vw;opacity:.15;animation-delay:-8s}
-@keyframes float{to{transform:translate(40px,60px) scale(1.15)}}
-header{position:sticky;top:12px;z-index:50;width:min(1120px,92%);margin:12px auto 0;background:rgba(11,15,25,.8);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px;flex-wrap:wrap}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.15)}}
+header{position:sticky;top:12px;z-index:50;width:min(1120px,92%);margin:12px auto 0;background:rgba(11,15,25,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:18px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
 .logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0ea5e9,#a78bfa);display:grid;place-items:center}
 .logo-mark svg{width:22px;height:22px;fill:#fff}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px}
-nav a.active{color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--border)}
-.cart-btn{background:linear-gradient(120deg,#10b981,#059669);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:800 13px Tahoma;cursor:pointer;display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:9px 13px;border-radius:10px}
+nav a.active{color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--border)}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cart-btn{background:linear-gradient(120deg,#10b981,#059669);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:800 13px Tahoma;cursor:pointer;display:flex;gap:8px;align-items:center}
 .cart-btn svg{width:18px;height:18px;fill:#fff}
+.admin-btn{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.4);border-radius:12px;padding:11px 14px;font:800 13px Tahoma;cursor:pointer}
 main{position:relative;z-index:1;width:min(1120px,92%);margin:0 auto;padding:22px 0 30px;flex:1}
-.hero{background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:24px;padding:28px;text-align:center}
-.hero h1{margin:0 0 8px;font-size:26px}
-.hero h1 span{color:#34d399}
-.hero p{color:var(--muted);font-size:13px;line-height:2;max-width:640px;margin:0 auto}
-.steps-mini{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hero{background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:24px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 50% 0%,rgba(16,185,129,.18),transparent 70%);pointer-events:none}
+.hero h1{margin:0 0 8px;font-size:26px}.hero h1 span{color:#34d399}
+.hero p{color:var(--muted);font-size:13px;line-height:2;max-width:660px;margin:0 auto;position:relative}
+.steps-mini{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative}
 .steps-mini span{font-size:11px;background:rgba(255,255,255,.06);border:1px solid var(--border);padding:7px 12px;border-radius:100px;color:#d1d5db}
 .steps-mini b{color:#34d399}
-.userbar{margin-top:12px;font-size:12px;color:var(--muted)}
-.userbar b{color:#fff}
+.admin-bar{margin-top:12px;display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.4);border-radius:12px;padding:10px 14px;font-size:13px;flex-wrap:wrap;position:relative}
+.admin-bar.on{display:flex}
+.userbar{margin-top:12px;font-size:12px;color:var(--muted);position:relative}.userbar b{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;position:relative;transition:.2s}
+.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;position:relative;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:rgba(16,185,129,.5)}
-.card.hot{border-color:rgba(251,191,36,.5)}
+.card.hot{border-color:rgba(251,191,36,.45)}
 .flag{position:absolute;top:12px;left:12px;font-size:11px;background:#f59e0b;color:#000;padding:4px 10px;border-radius:100px;font-weight:800}
 .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px}
 .icon svg{width:28px;height:28px;fill:#fff}
-.card h3{margin:0 0 6px}
-.price{font-size:20px;font-weight:900;color:#34d399;margin:8px 0}
-.price small{font-size:11px;color:var(--muted);font-weight:400}
+.card h3{margin:0 0 6px}.price{font-size:20px;font-weight:900;color:#34d399;margin:8px 0}.price small{font-size:11px;color:var(--muted);font-weight:400}
 ul{list-style:none;padding:0;margin:12px 0;text-align:right;font-size:12px;color:var(--muted);line-height:2.1}
 ul li::before{content:"— ";color:#34d399}
 .add{width:100%;background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);border-radius:12px;padding:12px;font:800 13px Tahoma;cursor:pointer}
 .add:hover{background:#10b981;color:#fff}
 .panel{background:#0b1222;border:1px solid var(--border);border-radius:20px;padding:20px;margin-top:16px}
-.panel h3{margin:0 0 10px;font-size:16px}
-.panel p{font-size:12px;color:var(--muted);line-height:2;margin:0 0 10px}
+.panel h3{margin:0 0 6px;font-size:16px}.panel p{font-size:12px;color:var(--muted);line-height:2;margin:0 0 10px}
 #cart-items{font-size:13px;color:var(--muted);line-height:2}
 .total{display:flex;justify-content:space-between;margin-top:12px;font-weight:900;font-size:15px}
-.mc-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.mc-row input{flex:1;min-width:200px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:13px;font:13px Tahoma}
-.mc-row input:focus{outline:none;border-color:var(--green)}
+.mc-row,.verify-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mc-row input,.verify-row input{flex:1;min-width:200px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:13px;font:13px Tahoma}
+.verify-row input{direction:ltr;text-align:center;letter-spacing:1px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:700 14px Tahoma;text-decoration:none;cursor:pointer;border:0;transition:.2s;justify-content:center}
 .btn svg{width:18px;height:18px;fill:currentColor}
 .btn-green{background:linear-gradient(120deg,#10b981,#059669);color:#fff}
-.btn-green:hover{filter:brightness(1.1)}
 .btn-pink{background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff}
 .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--border)}
+.btn-red{background:rgba(251,113,133,.12);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}
-th{color:var(--muted);font-weight:400}
-.badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:100px;border:1px solid var(--border)}
-.b-pending{background:rgba(251,191,36,.12);color:#fbbf24;border-color:rgba(251,191,36,.4)}
-.b-wait{background:rgba(14,165,233,.12);color:#7dd3fc;border-color:rgba(14,165,233,.4)}
-.verify-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.verify-row input{flex:1;min-width:200px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:12px;font:700 14px Tahoma;direction:ltr;text-align:center;letter-spacing:1px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}th{color:var(--muted);font-weight:400}
+.badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:100px;border:1px solid var(--border);white-space:nowrap}
 #verify-result{margin-top:12px;font-size:13px;line-height:2;background:rgba(0,0,0,.3);border-radius:12px;padding:14px;display:none}
-#fab{position:fixed;bottom:20px;left:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0ea5e9);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(16,185,129,.5)}
+.order-actions{display:flex;gap:6px;flex-wrap:wrap}
+.order-actions button{background:none;border:1px solid var(--border);color:#fff;border-radius:8px;padding:6px 10px;font:700 11px Tahoma;cursor:pointer}
+#fab{position:fixed;bottom:20px;left:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0ea5e9);border:0;cursor:pointer;display:grid;place-items:center}
 #fab svg{width:26px;height:26px;fill:#fff}
 #chatbox{position:fixed;bottom:90px;left:20px;z-index:60;width:min(360px,92vw);height:520px;background:#fff;border-radius:18px;overflow:hidden;display:none;flex-direction:column;border:1px solid var(--green)}
-#chatbox.open{display:flex}
-#chatbox iframe{flex:1;border:0}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
+#chatbox.open{display:flex}#chatbox iframe{flex:1;border:0}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
 .modal-box{width:min(560px,100%);background:#0f172a;border:1px solid var(--border);border-radius:20px;padding:24px;max-height:90vh;overflow:auto}
-.modal-box h3{margin:0 0 6px}
 .code-big{direction:ltr;text-align:center;font-size:30px;font-weight:900;letter-spacing:3px;background:#070d1a;border:1px dashed rgba(16,185,129,.6);border-radius:14px;padding:16px;margin:14px 0;color:#34d399}
 .amount-big{text-align:center;font-size:18px;font-weight:900}
 .receipt{background:#070d1a;border:1px solid rgba(167,139,250,.35);border-radius:14px;padding:16px;font-size:13px;line-height:2.2;margin-top:12px}
 .receipt code{direction:ltr;display:inline-block;background:#111c33;padding:2px 8px;border-radius:8px;color:#a5b4fc}
 .note{font-size:11px;color:var(--muted);line-height:2;margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px;position:relative;z-index:1}
+footer a{color:#34d399;text-decoration:none}
+@media(max-width:700px){nav{display:none}}
 </style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
 <div class="aurora"><span></span><span></span><span></span></div>
-
 <header>
-<a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>NGLand Shop</a>
-<nav><a href="hub.html">هاب</a><a href="index.html">سرور</a><a href="shop.html" class="active">فروشگاه</a><a href="ping.html">پینگ</a></nav>
-<button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 14h12l2-8H6l-1-3H2v2h2l3 9z"/></svg>سبد (<span id="c-count">0</span>)</button>
+<a class="logo" href="https://icatgamer.github.io/NG_Land.github.io"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>NGLand Shop</a>
+<nav><a href="https://icatgamer.github.io/HubNGL">هاب</a><a href="https://icatgamer.github.io/NG_Land.github.io">سرور</a><a href="shop.html" class="active">فروشگاه</a><a href="ping.html">پینگ</a><a href="ticket.html">تیکت</a><a href="admin.html">ادمین</a></nav>
+<div class="hbtns"><button class="admin-btn" id="adminBtn" onclick="openAdmin()">ورود ادمین</button><button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 14h12l2-8H6l-1-3H2v2h2l3 9z"/></svg>سبد (<span id="c-count">0</span>)</button></div>
 </header>
-
 <main>
 <div class="hero">
 <h1>فروشگاه رسمی <span>NGLand</span></h1>
-<p>خرید با کد رهگیری یکتا انجام می‌شود. کد را در توضیحات دونیت می‌نویسی، بعد رسید نهایی را می‌گیری و برای پشتیبانی می‌فرستی تا رنکت فعال شود.</p>
-<div class="steps-mini"><span><b>۱</b> انتخاب رنک</span><span><b>۲</b> دریافت کد</span><span><b>۳</b> دونیت با همان کد</span><span><b>۴</b> دریافت رسید و ارسال به پشتیبانی</span></div>
+<p>خرید با کد رهگیری یکتا انجام می‌شود. کد را در توضیحات دارمت بنویس، بعد رسید را بگیر و برای پشتیبانی بفرست. تأیید نهایی فقط با رمز ادمین انجام می‌شود.</p>
+<div class="steps-mini"><span><b>۱</b> انتخاب رنک</span><span><b>۲</b> دریافت کد</span><span><b>۳</b> پرداخت در دارمت</span><span><b>۴</b> تأیید ادمین</span></div>
+<div class="admin-bar" id="adminBar"><span>حالت ادمین فعال است. حالا می‌توانی تأیید یا رد کنی.</span><button class="btn btn-red" onclick="logoutAdmin()">خروج از ادمین</button></div>
 <div class="userbar" id="userbar"></div>
 </div>
-
 <div class="grid">
 <div class="card"><div class="icon" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></div><h3>VIP / الیت</h3><div class="price">۷۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>کیت شروع الیت</li><li>۲ نقطه هوم</li><li>اولویت ورود</li><li>پیشوند VIP در چت</li></ul><button class="add" onclick="add('VIP / الیت',79000)">افزودن به سبد</button></div>
-<div class="card"><div class="icon" style="background:linear-gradient(135deg,#10b981,#0d9488)"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><h3>پویزن</h3><div class="price">۱۸۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>همه امکانات VIP</li><li>کیت هفتگی پویزن</li><li>۵ هوم + اندرچست مجازی</li><li>افکت ورود اختصاصی</li></ul><button class="add" onclick="add('پویزن',189000)">افزودن به سبد</button></div>
-<div class="card hot"><div class="flag">پرفروش</div><div class="icon" style="background:linear-gradient(135deg,#a78bfa,#6d28d9)"><svg viewBox="0 0 24 24"><path d="M12 2l7 7-7 13L5 9l7-7z"/></svg></div><h3>نایتمر</h3><div class="price">۳۲۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>همه امکانات پویزن</li><li>کیت لجندری ماهانه</li><li>فلای در لابی + پت</li><li>پشتیبانی ویژه</li></ul><button class="add" onclick="add('نایتمر',329000)">افزودن به سبد</button></div>
-<div class="card hot"><div class="flag">پیشنهاد ویژه</div><div class="icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-6 5 6 4-4v9H3V8z"/></svg></div><h3 style="color:#fbbf24">اسپانسر</h3><div class="price">۵۴۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>بیشترین امکانات</li><li>کیت اسپانسر</li><li>نام در تابلوی حامیان</li><li>شرکت در ایونت‌ها</li></ul><button class="add" onclick="add('اسپانسر',549000)">افزودن به سبد</button></div>
+<div class="card hot"><div class="flag">پرفروش</div><div class="icon" style="background:linear-gradient(135deg,#10b981,#0d9488)"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><h3>پویزن</h3><div class="price">۱۸۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>همه امکانات VIP</li><li>کیت هفتگی پویزن</li><li>۵ هوم + اندرچست مجازی</li><li>افکت ورود اختصاصی</li></ul><button class="add" onclick="add('پویزن',189000)">افزودن به سبد</button></div>
+<div class="card hot"><div class="flag">پیشنهاد ویژه</div><div class="icon" style="background:linear-gradient(135deg,#a78bfa,#6d28d9)"><svg viewBox="0 0 24 24"><path d="M12 2l7 7-7 13L5 9l7-7z"/></svg></div><h3>نایتمر</h3><div class="price">۳۲۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>همه امکانات پویزن</li><li>کیت لجندری ماهانه</li><li>فلای در لابی + پت</li><li>پشتیبانی ویژه</li></ul><button class="add" onclick="add('نایتمر',329000)">افزودن به سبد</button></div>
+<div class="card"><div class="icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-6 5 6 4-4v9H3V8z"/></svg></div><h3 style="color:#fbbf24">اسپانسر</h3><div class="price">۵۴۹٬۰۰۰ <small>تومان / دائمی</small></div><ul><li>بیشترین امکانات</li><li>کیت اسپانسر</li><li>نام در تابلوی حامیان</li><li>شرکت در ایونت‌ها</li></ul><button class="add" onclick="add('اسپانسر',549000)">افزودن به سبد</button></div>
 </div>
-
 <div class="panel" id="cart">
 <h3>سبد خرید و شروع پرداخت</h3>
+<p>نام کاربری ماینکرفت را دقیق وارد کن. کد پرداخت به همین نام وصل می‌شود.</p>
 <div id="cart-items">سبد خالی است.</div>
 <div class="total"><span>جمع کل</span><span id="total">۰ تومان</span></div>
-<p>نام کاربری ماینکرفت را دقیق وارد کن. کد پرداخت به همین نام وصل می‌شود:</p>
 <div class="mc-row"><input id="mc-name" placeholder="نام کاربری ماینکرفت، مثلا Nima_Gamer"><button class="btn btn-green" onclick="startCheckout()"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>دریافت کد پرداخت</button></div>
 </div>
-
 <div class="panel">
-<h3>سفارش‌های من در این دستگاه</h3>
-<p>همه کدهایی که با این مرورگر ساخته‌ای اینجا می‌ماند. برای فعال‌سازی نهایی، رسید را به پشتیبانی بفرست.</p>
-<div id="orders-list" style="font-size:13px;color:var(--muted)">هنوز سفارشی نداری.</div>
-</div>
-
-<div class="panel">
-<h3>استعلام کد برای پشتیبانی</h3>
-<p>پشتیبانی کد مشتری را اینجا وارد می‌کند تا بفهمد مبلغ درست بوده و کد معتبر است:</p>
+<h3>پیگیری سفارش با کد</h3>
+<p>کدت را بزن تا وضعیت را ببینی. تأیید یا رد فقط در حالت ادمین ممکن است.</p>
 <div class="verify-row"><input id="verify-input" placeholder="NGL-XXXXXX"><button class="btn btn-ghost" onclick="verifyCode()">بررسی کد</button></div>
 <div id="verify-result"></div>
 </div>
-</main>
-
-<button id="fab" onclick="toggleChat()" aria-label="چت"><svg viewBox="0 0 24 24"><path d="M4 3h16v12H8l-4 4V3z"/></svg></button>
-<div id="chatbox"><div style="background:linear-gradient(120deg,#10b981,#059669);color:#fff;padding:14px;font-weight:800;display:flex;justify-content:space-between"><span>پشتیبانی NGLand</span><button onclick="toggleChat(false)" style="background:none;border:0;color:#fff;cursor:pointer">✕</button></div><iframe src="https://goftino.com/c/Ni1a83" title="پشتیبانی"></iframe></div>
-
-<div class="modal" id="orderModal">
-<div class="modal-box" id="modal-content"></div>
+<div class="panel">
+<h3>سفارش‌های ثبت‌شده در این دستگاه</h3>
+<p>همه کدهایی که با این مرورگر ساخته‌ای اینجا می‌ماند. فایل json را برای ادمین بفرست.</p>
+<div id="orders-list" style="font-size:13px;color:var(--muted)">هنوز سفارشی نداری.</div>
+<div class="verify-row"><button class="btn btn-ghost" onclick="exportJSON()">دانلود فایل json</button><label class="btn btn-ghost">وارد کردن فایل json<input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(this)"></label><button class="btn btn-ghost" onclick="location.href='admin.html'">پنل ادمین</button></div>
 </div>
-
-<footer>پرداخت از طریق دارامت • <a href="https://daramet.com/ngland_ir" target="_blank" style="color:#34d399">daramet.com/ngland_ir</a></footer>
-
+<div class="panel" id="admin-panel" style="display:none;border-color:rgba(167,139,250,.45)">
+<h3>پنل مدیریت پرداخت‌ها</h3>
+<p>فقط در حالت ادمین دیده می‌شود. سفارش‌های در انتظار را تأیید یا رد کن.</p>
+<div id="admin-list"></div>
+</div>
+</main>
+<button id="fab" onclick="toggleChat()" aria-label="چت"><svg viewBox="0 0 24 24"><path d="M4 3h16v12H8l-4 4V3z"/></svg></button>
+<div id="chatbox"><div style="background:linear-gradient(120deg,#10b981,#059669);color:#fff;padding:14px;font-weight:800;display:flex;justify-content:space-between"><span>پشتیبانی NGLand</span><button onclick="toggleChat(false)" style="background:none;border:0;color:#fff;cursor:pointer">بستن</button></div><iframe src="https://goftino.com/c/Ni1a83" title="پشتیبانی"></iframe></div>
+<div class="modal" id="orderModal"><div class="modal-box" id="modal-content"></div></div>
+<div class="modal" id="mAdmin"><div class="modal-box" style="max-width:420px">
+<h3 style="margin:0 0 6px">ورود ادمین</h3>
+<p style="color:var(--muted);font-size:13px;line-height:2">رمز پیش‌فرض <b dir="ltr">NGL-ADMIN-1357</b> است. آن را در متغیر ADMIN_CODE عوض کن.</p>
+<input id="adminPass" type="password" dir="ltr" style="text-align:center;margin-top:6px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:12px;width:100%" placeholder="NGL-ADMIN-...">
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-green" style="flex:1" onclick="loginAdmin()">ورود</button><button class="btn btn-ghost" onclick="closeModal('mAdmin')">انصراف</button></div>
+<div id="adminErr" style="color:#fda4af;font-size:12px;margin-top:8px;min-height:18px"></div>
+</div></div>
+<footer>پرداخت از طریق دارمت • <a href="https://daramet.com/ngland_ir" target="_blank">daramet.com/ngland_ir</a> • <a href="ticket.html">مرکز تیکت</a></footer>
 <script>
-const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');let W,H,pts=[];
-function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
-addEventListener('resize',resize);resize();
-for(let i=0;i<70;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,s:Math.random()*.6+.15});
-(function anim(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;ctx.globalAlpha=.7;ctx.fillStyle='#34d399';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(anim)})();
-
+const ADMIN_CODE="NGL-ADMIN-1357";
 let cart=JSON.parse(localStorage.getItem('ngland_cart')||'[]');
 let orders=JSON.parse(localStorage.getItem('ngland_orders')||'[]');
 let currentOrder=null;
 function fa(n){return n.toLocaleString('fa-IR')+' تومان'}
 function saveCart(){localStorage.setItem('ngland_cart',JSON.stringify(cart))}
 function saveOrders(){localStorage.setItem('ngland_orders',JSON.stringify(orders))}
-function genCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const a=new Uint8Array(6);crypto.getRandomValues(a);for(let i=0;i<6;i++)c+=chars[a[i]%chars.length];return 'NGL-'+c}
+function isAdmin(){return sessionStorage.getItem('ngland_admin')==='1'}
+function genCode(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const a=new Uint8Array(6);crypto.getRandomValues(a);for(let i=0;i<6;i++)s+=ch[a[i]%ch.length];return 'NGL-'+s}
 function nowFa(){const d=new Date();return d.toLocaleDateString('fa-IR')+' ساعت '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}
-function render(){
-const box=document.getElementById('cart-items');
-if(!cart.length)box.textContent='سبد خالی است. یک رنک انتخاب کن.';
-else box.innerHTML=cart.map((c,i)=>'• '+c.name+' — '+c.price.toLocaleString('fa-IR')+' <button onclick="delItem('+i+')" style="background:none;border:0;color:#fda4af;cursor:pointer">[حذف]</button>').join('<br>');
-document.getElementById('total').textContent=fa(cart.reduce((a,b)=>a+b.price,0));
-document.getElementById('c-count').textContent=cart.length;
-const u=localStorage.getItem('current_session');
-if(u){document.getElementById('userbar').innerHTML='وارد شده به‌عنوان <b>'+u+'</b>';if(!document.getElementById('mc-name').value)document.getElementById('mc-name').value=u}
-else document.getElementById('userbar').innerHTML='مهمان هستی • <a href="account.html" style="color:#34d399">ورود</a>';
-renderOrders();
-}
+function statusFa(s){if(s==='pending')return 'در انتظار پرداخت';if(s==='paid')return 'در انتظار بررسی ادمین';if(s==='approved')return 'تأیید شد';if(s==='rejected')return 'رد شد';return s}
+function statusCls(s){if(s==='pending')return '';if(s==='paid')return '';if(s==='approved')return '';return ''}
+function refreshAdminUI(){const on=isAdmin();document.getElementById('adminBar').classList.toggle('on',on);document.getElementById('admin-panel').style.display=on?'block':'none';document.getElementById('adminBtn').textContent=on?'حالت ادمین فعال':'ورود ادمین'}
+function render(){const box=document.getElementById('cart-items');if(!cart.length)box.textContent='سبد خالی است.';else box.innerHTML=cart.map((c,i)=>'• '+c.name+' — '+c.price.toLocaleString('fa-IR')+' <button onclick="delItem('+i+')" style="background:none;border:0;color:#fda4af;cursor:pointer">[حذف]</button>').join('<br>');document.getElementById('total').textContent=cart.reduce((a,b)=>a+b.price,0).toLocaleString('fa-IR')+' تومان';document.getElementById('c-count').textContent=cart.length;const u=localStorage.getItem('current_session');if(u){document.getElementById('userbar').innerHTML='وارد شده به‌عنوان <b>'+u+'</b>';if(!document.getElementById('mc-name').value)document.getElementById('mc-name').value=u}else{document.getElementById('userbar').innerHTML='مهمان هستی • <a href="account.html" style="color:#34d399">ورود</a>'}renderOrders();renderAdmin()}
 function add(n,p){cart.push({name:n,price:p});saveCart();render();document.getElementById('cart').scrollIntoView({behavior:'smooth'})}
 function delItem(i){cart.splice(i,1);saveCart();render()}
-function renderOrders(){
-const el=document.getElementById('orders-list');
-if(!orders.length){el.textContent='هنوز سفارشی نداری.';return}
-el.innerHTML='<table><tr><th>کد</th><th>کاربر</th><th>مبلغ</th><th>وضعیت</th><th></th></tr>'+orders.slice().reverse().map(o=>{
-let st=o.status==='done'?'<span class="badge b-wait">رسید صادر شد</span>':'<span class="badge b-pending">در انتظار پرداخت</span>';
-return '<tr><td dir="ltr">'+o.code+'</td><td>'+o.username+'</td><td>'+o.total.toLocaleString('fa-IR')+'</td><td>'+st+'</td><td><button onclick="reopen(\''+o.code+'\')" style="background:none;border:0;color:#34d399;cursor:pointer">مشاهده</button></td></tr>'
-}).join('')+'</table>';
-}
-function reopen(code){const o=orders.find(x=>x.code===code);if(!o)return;currentOrder=o;showStep1(o)}
-function startCheckout(){
-if(!cart.length){alert('سبد خالی است');return}
-const user=document.getElementById('mc-name').value.trim();
-if(user.length<3){alert('نام کاربری ماینکرفت را وارد کن');return}
-let code=genCode();
-while(orders.find(o=>o.code===code))code=genCode();
-const total=cart.reduce((a,b)=>a+b.price,0);
-const o={code,username:user,items:cart.slice(),total,date:nowFa(),status:'pending',payRef:''};
-orders.push(o);saveOrders();currentOrder=o;renderOrders();showStep1(o);
-}
-function showStep1(o){
-document.getElementById('orderModal').classList.add('open');
-document.getElementById('modal-content').innerHTML=
-'<h3>کد پرداخت تو ساخته شد</h3>'+
-'<p style="color:var(--muted);font-size:12px;line-height:2">این کد مخصوص توست. باید دقیقاً همین مبلغ را در دارامت پرداخت کنی و این کد را در قسمت توضیحات یا چت دونیت بنویسی تا سایت بفهمد پرداخت مال توست.</p>'+
-'<div class="code-big">'+o.code+'</div>'+
-'<div class="amount-big">'+o.total.toLocaleString('fa-IR')+' تومان</div>'+
-'<p style="text-align:center;font-size:12px;color:var(--muted)">کاربر: <b style="color:#fff">'+o.username+'</b> • آیتم: '+o.items.map(i=>i.name).join(' + ')+'</p>'+
-'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+
-'<button class="btn btn-ghost" onclick="copyText(\''+o.code+'\')">کپی کد</button>'+
-'<button class="btn btn-ghost" onclick="copyText(\''+o.total+'\')">کپی مبلغ عددی</button>'+
-'<a class="btn btn-pink" href="https://daramet.com/ngland_ir" target="_blank">رفتن به صفحه دونیت</a></div>'+
-'<div class="note">در صفحه دارامت: ۱. مبلغ را دقیقاً '+o.total.toLocaleString('fa-IR')+' بزن ۲. در توضیحات بنویس: '+o.code+' '+o.username+' — بعد برگرد همین‌جا دکمه پایین را بزن.</div>'+
-'<button class="btn btn-green" style="width:100%;margin-top:14px" onclick="showStep2()">پرداخت کردم، بررسی و صدور رسید</button>'+
-'<button onclick="closeModal()" style="width:100%;margin-top:8px;background:none;border:0;color:var(--muted);cursor:pointer">بعداً برمی‌گردم</button>';
-}
-function showStep2(){
-const o=currentOrder;
-document.getElementById('modal-content').innerHTML=
-'<h3>تأیید پرداخت</h3>'+
-'<p style="color:var(--muted);font-size:12px;line-height:2">اگر در دارامت پرداخت کردی و کد <b dir="ltr">'+o.code+'</b> را در توضیحات نوشتی، شماره تراکنش دارامت را اینجا بزن (اگر نداری خالی بگذار) و رسید نهایی را بگیر.</p>'+
-'<label style="font-size:12px;color:var(--muted)">شماره تراکنش دارامت (اختیاری)</label>'+
-'<input id="payref" placeholder="مثلا 123456" style="width:100%;margin-top:6px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:12px;font:13px Tahoma;direction:ltr;text-align:center">'+
-'<button class="btn btn-green" style="width:100%;margin-top:14px" onclick="finishOrder()">صدور رسید نهایی</button>'+
-'<button onclick="showStep1(currentOrder)" style="width:100%;margin-top:8px;background:none;border:0;color:var(--muted);cursor:pointer">برگشت</button>';
-}
-function finishOrder(){
-const o=currentOrder;
-const ref=(document.getElementById('payref').value||'').trim();
-o.payRef=ref;o.status='done';saveOrders();renderOrders();
-const itemsText=o.items.map(i=>'• '+i.name+' — '+i.price.toLocaleString('fa-IR')).join('<br>');
-document.getElementById('modal-content').innerHTML=
-'<h3 style="color:#34d399">پرداخت ثبت شد • رسید صادر شد</h3>'+
-'<p style="font-size:12px;color:var(--muted)">این رسید را به پشتیبانی بفرست تا رنکت فعال شود. سایت از روی کد و مبلغ می‌فهمد پرداخت درست بوده.</p>'+
-'<div class="receipt">کد سفارش: <code>'+o.code+'</code><br>نام کاربری: <b>'+o.username+'</b><br>'+itemsText+'<br>مبلغ کل: <b>'+o.total.toLocaleString('fa-IR')+' تومان</b><br>تاریخ: '+o.date+'<br>تراکنش دارامت: <code>'+(o.payRef||'ثبت نشده')+'</code><br>وضعیت: در انتظار تأیید پشتیبانی</div>'+
-'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-ghost" onclick="copyReceipt()">کپی رسید</button><button class="btn btn-green" onclick="sendToSupport()">ارسال به پشتیبانی</button></div>'+
-'<button onclick="closeModal()" style="width:100%;margin-top:10px;background:none;border:0;color:var(--muted);cursor:pointer">بستن</button>';
-cart=[];saveCart();render();
-}
-function receiptText(){
-const o=currentOrder;
-return 'سفارش جدید NGLand\nکد پرداخت: '+o.code+'\nنام کاربری ماینکرفت: '+o.username+'\nآیتم: '+o.items.map(i=>i.name).join(' + ')+'\nمبلغ: '+o.total+' تومان\nتاریخ: '+o.date+'\nتراکنش دارامت: '+(o.payRef||'ثبت نشده')+'\nلطفا بررسی و فعال کنید';
-}
+function renderOrders(){const el=document.getElementById('orders-list');if(!orders.length){el.textContent='هنوز سفارشی نداری.';return}el.innerHTML='<table><tr><th>کد</th><th>کاربر</th><th>مبلغ</th><th>وضعیت</th><th></th></tr>'+orders.slice().reverse().map(o=>'<tr><td dir="ltr">'+o.code+'</td><td>'+o.username+'</td><td>'+o.total.toLocaleString('fa-IR')+'</td><td><span class="badge">'+statusFa(o.status)+'</span></td><td><button onclick="reopen(\''+o.code+'\')" style="background:none;border:0;color:#34d399;cursor:pointer">مشاهده</button></td></tr>').join('')+'</table>'}
+function renderAdmin(){if(!isAdmin())return;const el=document.getElementById('admin-list');const w=orders.filter(o=>o.status==='paid');let h='';if(w.length)h+='<p style="color:#7dd3fc;font-size:13px">در انتظار بررسی: '+w.length+'</p>';if(!orders.length){el.innerHTML='سفارشی نیست.';return}h+='<table><tr><th>کد</th><th>کاربر</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr>'+orders.slice().reverse().map(o=>{let b='';if(o.status==='paid')b='<div class="order-actions"><button onclick="setStatus(\''+o.code+'\',\'approved\')" style="color:#6ee7b7">تأیید</button><button onclick="setStatus(\''+o.code+'\',\'rejected\')" style="color:#fda4af">رد</button></div>';else b='<div class="order-actions"><button onclick="reopen(\''+o.code+'\')">مشاهده</button></div>';return '<tr><td dir="ltr">'+o.code+'</td><td>'+o.username+'</td><td>'+o.total.toLocaleString('fa-IR')+'</td><td><span class="badge">'+statusFa(o.status)+'</span></td><td>'+b+'</td></tr>'}).join('')+'</table>';el.innerHTML=h}
+function reopen(c){const o=orders.find(x=>x.code===c);if(!o)return;currentOrder=o;if(o.status==='pending')showStep1(o);else showReceipt(o)}
+function startCheckout(){if(!cart.length){alert('سبد خالی است');return}const user=document.getElementById('mc-name').value.trim();if(user.length<3){alert('نام کاربری ماینکرفت را وارد کن');return}let code=genCode();while(orders.find(o=>o.code===code))code=genCode();const o={code,username:user,items:cart.slice(),total:cart.reduce((a,b)=>a+b.price,0),date:nowFa(),ts:Date.now(),status:'pending',payRef:''};orders.push(o);saveOrders();currentOrder=o;render();showStep1(o)}
+function showStep1(o){document.getElementById('orderModal').classList.add('open');document.getElementById('modal-content').innerHTML='<h3>کد پرداخت تو ساخته شد</h3><div class="code-big">'+o.code+'</div><div class="amount-big">'+o.total.toLocaleString('fa-IR')+' تومان</div><p style="text-align:center;font-size:12px;color:var(--muted)">کاربر: <b style="color:#fff">'+o.username+'</b> • '+o.items.map(i=>i.name).join(' + ')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="copyText(\''+o.code+'\')">کپی کد</button><button class="btn btn-ghost" onclick="copyText(\''+o.total+'\')">کپی مبلغ</button><a class="btn btn-pink" href="https://daramet.com/ngland_ir" target="_blank">رفتن به دارمت</a></div><div class="note">در دارمت مبلغ را دقیقاً '+o.total.toLocaleString('fa-IR')+' بزن و در توضیحات بنویس: '+o.code+' '+o.username+' — بعد برگرد و دکمه پایین را بزن.</div><button class="btn btn-green" style="width:100%;margin-top:12px" onclick="showStep2()">پرداخت کردم، صدور رسید</button><button onclick="closeModal(\'orderModal\')" style="width:100%;margin-top:8px;background:none;border:0;color:var(--muted);cursor:pointer">بعداً برمی‌گردم</button>'}
+function showStep2(){const o=currentOrder;document.getElementById('modal-content').innerHTML='<h3>ثبت پرداخت</h3><p style="color:var(--muted);font-size:12px">اگر پرداخت کردی و کد <b dir="ltr">'+o.code+'</b> را در توضیحات نوشتی، شماره تراکنش را بزن.</p><input id="payref" placeholder="شماره تراکنش (اختیاری)" style="width:100%;margin-top:6px;background:#070d1a;border:1px solid #2b3348;border-radius:12px;color:#fff;padding:12px;direction:ltr;text-align:center"><button class="btn btn-green" style="width:100%;margin-top:12px" onclick="finishOrder()">ثبت و صدور رسید</button><button onclick="showStep1(currentOrder)" style="width:100%;margin-top:8px;background:none;border:0;color:var(--muted);cursor:pointer">برگشت</button>'}
+function finishOrder(){const o=currentOrder;o.payRef=(document.getElementById('payref').value||'').trim();o.status='paid';saveOrders();cart=[];saveCart();render();showReceipt(o)}
+function showReceipt(o){document.getElementById('orderModal').classList.add('open');let ab='';if(isAdmin()&&o.status==='paid')ab='<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" onclick="setStatus(\''+o.code+'\',\'approved\')">تأیید ادمین</button><button class="btn btn-red" onclick="setStatus(\''+o.code+'\',\'rejected\')">رد</button></div>';document.getElementById('modal-content').innerHTML='<h3>رسید • '+statusFa(o.status)+'</h3><div class="receipt">کد: <code>'+o.code+'</code><br>کاربر: <b>'+o.username+'</b><br>'+o.items.map(i=>'• '+i.name).join('<br>')+'<br>مبلغ: <b>'+o.total.toLocaleString('fa-IR')+' تومان</b><br>تاریخ: '+o.date+'<br>تراکنش: <code>'+(o.payRef||'ثبت نشده')+'</code></div>'+ab+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-ghost" onclick="copyReceipt()">کپی رسید</button><button class="btn btn-green" onclick="exportJSON()">دانلود json</button></div><div class="note">رسید را نگه دار یا json را برای ادمین بفرست. ادمین با کد تأیید می‌کند.</div><button onclick="closeModal(\'orderModal\')" style="width:100%;margin-top:8px;background:none;border:0;color:var(--muted);cursor:pointer">بستن</button>'}
+function receiptText(){const o=currentOrder;return 'سفارش NGLand\nکد: '+o.code+'\nکاربر: '+o.username+'\nمبلغ: '+o.total+'\nتاریخ: '+o.date+'\nتراکنش: '+(o.payRef||'ثبت نشده')}
 function copyReceipt(){copyText(receiptText());alert('رسید کپی شد')}
-function sendToSupport(){copyText(receiptText());closeModal();toggleChat(true);setTimeout(()=>alert('متن رسید کپی شد. حالا داخل چت پیست کن و ارسال بزن تا پشتیبانی بررسی کند.'),400)}
-function copyText(t){navigator.clipboard.writeText(t).then(()=>{}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()})}
-function verifyCode(){
-const c=document.getElementById('verify-input').value.trim().toUpperCase();
-const r=document.getElementById('verify-result');
-const o=orders.find(x=>x.code===c);
-r.style.display='block';
-if(!o){r.innerHTML='<b style="color:#fda4af">کد پیدا نشد.</b><br>کد را کامل و با خط تیره وارد کن. توجه: استعلام فقط روی همین دستگاه کار می‌کند چون اطلاعات در مرورگر ذخیره می‌شود.';return}
-r.innerHTML='کد <b dir="ltr">'+o.code+'</b> معتبر است.<br>کاربر: <b>'+o.username+'</b><br>مبلغ ثبت‌شده: <b>'+o.total.toLocaleString('fa-IR')+' تومان</b><br>آیتم: '+o.items.map(i=>i.name).join(' + ')+'<br>تاریخ: '+o.date+'<br>وضعیت: '+(o.status==='done'?'رسید صادر شده، در انتظار تأیید':'در انتظار پرداخت')+'<br><span style="color:#6ee7b7">اگر مبلغ دونیت در دارامت با مبلغ بالا یکی بود و کد هم همین بود، پرداخت تأیید است.</span>';
-}
-function closeModal(){document.getElementById('orderModal').classList.remove('open')}
-function toggleChat(force){const el=document.getElementById('chatbox');const open=force!==undefined?force:!el.classList.contains('open');el.classList.toggle('open',open)}
-render();
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function setStatus(code,st){if(!isAdmin()){const p=prompt('رمز ادمین:');if(p!==ADMIN_CODE){alert('رمز اشتباه است');return}sessionStorage.setItem('ngland_admin','1');refreshAdminUI()}const o=orders.find(x=>x.code===code);if(o){o.status=st;saveOrders();render();currentOrder=o;showReceipt(o);verifyCode()}}
+function verifyCode(){const c=document.getElementById('verify-input').value.trim().toUpperCase();const r=document.getElementById('verify-result');const o=orders.find(x=>x.code===c);r.style.display='block';if(!o){r.innerHTML='کد پیدا نشد. اگر فایل json داری اول وارد کن.';return}let b='';if(isAdmin()&&o.status==='paid')b='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-green" onclick="setStatus(\''+o.code+'\',\'approved\')">تأیید</button><button class="btn btn-red" onclick="setStatus(\''+o.code+'\',\'rejected\')">رد</button></div>';else if(o.status==='paid')b='<div style="color:#7dd3fc">در انتظار بررسی ادمین است.</div>';r.innerHTML='کد <b dir="ltr">'+o.code+'</b> • '+statusFa(o.status)+'<br>کاربر: <b>'+o.username+'</b><br>مبلغ: <b>'+o.total.toLocaleString('fa-IR')+'</b><br>تاریخ: '+o.date+b}
+function exportJSON(){const data={app:'NGLand',exportedAt:new Date().toISOString(),orders:orders,tickets:JSON.parse(localStorage.getItem('ngland_tickets_v1')||'[]')};const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ngland-data-'+Date.now()+'.json';a.click()}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.orders){const m={};orders.concat(d.orders).forEach(o=>m[o.code]=o);orders=Object.values(m);saveOrders()}if(d.tickets){const t0=JSON.parse(localStorage.getItem('ngland_tickets_v1')||'[]');const m2={};t0.concat(d.tickets).forEach(t=>m2[t.id]=t);localStorage.setItem('ngland_tickets_v1',JSON.stringify(Object.values(m2)))}render();alert('وارد شد')}catch(e){alert('فایل خراب است')}};r.readAsText(f);inp.value=''}
+function openAdmin(){if(isAdmin()){alert('در حالت ادمین هستی');return}document.getElementById('mAdmin').classList.add('open')}
+function loginAdmin(){const v=document.getElementById('adminPass').value.trim();if(v===ADMIN_CODE){sessionStorage.setItem('ngland_admin','1');document.getElementById('adminPass').value='';closeModal('mAdmin');refreshAdminUI();render();alert('ورود ادمین موفق بود')}else document.getElementById('adminErr').textContent='رمز اشتباه است'}
+function logoutAdmin(){sessionStorage.removeItem('ngland_admin');refreshAdminUI();render()}
+function closeModal(id){document.getElementById(id||'orderModal').classList.remove('open')}
+function toggleChat(f){const el=document.getElementById('chatbox');const o=f!==undefined?f:!el.classList.contains('open');el.classList.toggle('open',o)}
+const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');let W,H,pts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+for(let i=0;i<70;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,s:Math.random()*.6+.15});
+(function anim(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;ctx.globalAlpha=.7;ctx.fillStyle='#34d399';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(anim)})();
+refreshAdminUI();render();
 </script>
 </body>
 </html>
